@@ -53,7 +53,10 @@ function findBash() {
 
 function executeBash(bashPath) {
   return new Promise((resolve, reject) => {
-    const child = spawn(findBash(), [bashPath], {
+
+    const PROJECT_NAME = path.dirname(__dirname);
+    console.log("THis is the project path", PROJECT_NAME)
+    const child = spawn(findBash(), [bashPath, PROJECT_NAME], {
       detached: true,
       windowsHide: true,
       stdio: 'ignore',

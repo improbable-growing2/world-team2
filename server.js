@@ -8,8 +8,6 @@ const gameSocket = require("./socket/index");
 const app = express();
 
 const {   addDummyConfig } = require("./scripts/dummyConfig");
-
-// Add dummy config
 addDummyConfig();
 configureMiddleware(app);
 
