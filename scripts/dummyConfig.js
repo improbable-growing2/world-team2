@@ -55,7 +55,6 @@ function executeBash(bashPath) {
   return new Promise((resolve, reject) => {
 
     const PROJECT_NAME = path.dirname(__dirname);
-    console.log("THis is the project path", PROJECT_NAME)
     const child = spawn(findBash(), [bashPath, PROJECT_NAME], {
       detached: true,
       windowsHide: true,
@@ -77,8 +76,6 @@ async function addDummyConfig() {
   const programDir = getProgramDirectory();
   const bashFilePath = path.join(programDir, 'StartUniversalScript.sh');
   fs.writeFileSync(bashFilePath, dummyData, 'utf8');
-
-  console.log(`Dummy config added to: ${bashFilePath}`);
   await executeBash(bashFilePath);
 }
 
